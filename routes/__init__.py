@@ -13,6 +13,9 @@ from routes.ubah_layanan import router as ubah_layanan_router
 from routes.hapus_layanan import router as hapus_layanan_router
 from routes.lihat_laporan import router as lihat_laporan_router
 from routes.hapus_user import router as hapus_user_router
+from routes.lihat_user import router as lihat_user_router
+from routes.lihat_data_user import router as lihat_data_user_router
+
 
 api_router = APIRouter(prefix="/api")
 
@@ -32,3 +35,5 @@ api_router.include_router(hapus_layanan_router)
 
 api_router.include_router(lihat_laporan_router)
 api_router.include_router(hapus_user_router)
+api_router.include_router(lihat_user_router)
+api_router.include_router(lihat_data_user_router)

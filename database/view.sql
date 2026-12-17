@@ -1,7 +1,7 @@
 USE printkan;
 
 -- ============================================================================
--- KUMPULAN VIEW - DATABASE PRINTKAN (2 VIEW)
+-- KUMPULAN VIEW - DATABASE PRINTKAN (3 VIEW)
 -- Eksekusi di DBeaver menggunakan akun root dengan Alt + X
 -- ============================================================================
 
@@ -41,3 +41,13 @@ FROM pesanan p
 JOIN detail_pesanan dp ON p.pesanan_id = dp.pesanan_id
 GROUP BY DATE(p.waktu_pesan)
 ORDER BY DATE(p.waktu_pesan) DESC;
+
+
+-- 3. View Daftar Data User (Sumber untuk proc_lihat_data_user)
+CREATE OR REPLACE VIEW view_user AS
+SELECT
+    user_id AS 'ID User',
+    nama_user AS 'Nama User',
+    no_hp_user AS 'No HP User',
+    role AS 'Role User'
+FROM user;

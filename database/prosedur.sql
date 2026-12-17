@@ -484,3 +484,25 @@ BEGIN
     WHERE user_id = p_user_id;
 END //
 DELIMITER ;
+
+
+-- 15. Lihat Daftar User (Admin)
+DROP PROCEDURE IF EXISTS proc_lihat_user;
+DELIMITER //
+CREATE PROCEDURE proc_lihat_user()
+BEGIN
+    SELECT user_id, nama_user, no_hp_user, ROLE
+    FROM user
+    ORDER BY user_id ASC;
+END //
+DELIMITER ;
+
+
+-- 16. Lihat Data User (Pembungkus view_user)
+DROP PROCEDURE IF EXISTS proc_lihat_data_user;
+DELIMITER //
+CREATE PROCEDURE proc_lihat_data_user()
+BEGIN
+    SELECT * FROM view_user;
+END //
+DELIMITER ;
